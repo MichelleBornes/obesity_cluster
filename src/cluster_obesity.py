@@ -6,7 +6,7 @@ from sklearn.cluster import KMeans
 from scipy.spatial.distance import cdist
 import math
 
-dados = pd.read_csv('ObesityDataSet.csv', sep=',')
+dados = pd.read_csv('data/ObesityDataSet.csv', sep=',')
 dados = dados.drop('NObeyesdad', axis=1)
 
 dados_numericos = dados[['Age', 'Height', 'Weight', 'CH2O', 'FAF']]
@@ -23,13 +23,13 @@ dados_numericos_norm = pd.DataFrame(
     index=dados_categoricos.index
 )
 
-pickle.dump(normalizador, open('normalizador.pkl', 'wb'))
+pickle.dump(normalizador, open('modelos/normalizador.pkl', 'wb'))
 
 dados_norm = dados_numericos_norm.join(dados_categoricos)
 print("Dados Normalizados:")
 print(dados_norm)
 
-pickle.dump(dados_norm.columns, open('colunas.pkl', 'wb'))
+pickle.dump(dados_norm.columns, open('modelos/colunas.pkl', 'wb'))
 
 # Hiperparametrização
 distorcoes = []
@@ -67,6 +67,6 @@ cluster_model = KMeans(
     n_clusters = numero_clusters_otimo,
     random_state=42).fit(dados_norm)
 
-pickle.dump(cluster_model, open('modelo_clusters.pkl', 'wb'))
+pickle.dump(cluster_model, open('modelos/modelo_clusters.pkl', 'wb'))
 
 

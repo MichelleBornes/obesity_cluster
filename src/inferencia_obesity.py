@@ -2,9 +2,9 @@ import pandas as pd
 import pickle
 
 # 1. Carregar objetos
-colunas_treino = pickle.load(open('colunas.pkl', 'rb')) 
-normalizador = pickle.load(open('normalizador.pkl', 'rb'))
-modelo_clusters = pickle.load(open('modelo_clusters.pkl', 'rb'))
+colunas_treino = pickle.load(open('modelos/colunas.pkl', 'rb')) 
+normalizador = pickle.load(open('modelos/normalizador.pkl', 'rb'))
+modelo_clusters = pickle.load(open('modelos/modelo_clusters.pkl', 'rb'))
 
 # 2. Dados do paciente
 novos_dados_num = [[25, 1.65, 70, 2, 3]]
