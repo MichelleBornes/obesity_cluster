@@ -16,13 +16,18 @@ Além do treinamento e normalização dos dados, o projeto serializa o modelo e 
 
 ```text
 obesity_cluster/
-├── ObesityDataSet.csv       # Base de dados utilizada para treinamento e análise
-├── cluster_obesity.py       # Script principal de pré-processamento, normalização e treinamento do modelo
-├── inferencia_obesity.py    # Script para carregar os artefatos salvos e classificar novos dados
-├── modelo_clusters.pkl      # Modelo de clusterização treinado e serializado
-├── normalizador.pkl         # Objeto scaler serializado para padronização das variáveis
-├── colunas.pkl              # Lista/estrutura das colunas esperadas pelo modelo
+├── data/
+│   └── ObesityDataSet.csv       # Base de dados utilizada para treinamento e análise
+├── modelos/
+│   ├── modelo_clusters.pkl      # Modelo de clusterização treinado e serializado
+│   ├── normalizador.pkl         # Objeto scaler serializado para padronização das variáveis
+│   └── colunas.pkl              # Lista/estrutura das colunas esperadas pelo modelo
+├── src/
+│   ├── cluster_obesity.py       # Script principal de pré-processamento, normalização e treinamento
+│   └── inferencia_obesity.py    # Script para carregar os artefatos salvos e classificar novos dados
+└── README.md                    # Documentação do projeto
 ```
+
 
 ---
 
